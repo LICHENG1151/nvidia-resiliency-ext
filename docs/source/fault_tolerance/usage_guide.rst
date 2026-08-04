@@ -199,6 +199,29 @@ Validation behavior:
   - Other existing types (e.g., devices/symlinks): performs ``stat`` access
 
 
+Scheduler Exclusion
+^^^^^^^^^^^^^^^^^^^
+
+Set ``--ft-scheduler-exclusion-dir <ABSOLUTE_PATH>`` to stop a Slurm array-task
+generation from rejoining after the scheduler marks one of its nodes
+unavailable. The host-side ``nvrx-scheduler-exclusion-service`` must receive the
+same directory as ``--output-dir``. Omitting the launcher option disables
+Scheduler Exclusion. A missing, expired, malformed, or unreadable decision
+artifact fails open.
+
+The equivalent YAML field is ``scheduler_exclusion_dir`` under
+``fault_tolerance``:
+
+.. code-block:: yaml
+
+   fault_tolerance:
+     scheduler_exclusion_dir: /shared/job/scheduler-exclusions
+
+See the :doc:`Scheduler Exclusion integration guide
+<integration/scheduler_exclusion_service>` for deployment, lifecycle, decision
+format, API, and supported replacement-group behavior.
+
+
 Attribution service integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -233,7 +256,7 @@ a launcher-managed attribution service:
   The managed attribution app-log directory is derived from
   ``dirname(realpath(--ft-per-cycle-applog-prefix))``. Its stdout/stderr log is derived
   from ``--ft-per-cycle-applog-prefix`` as ``*_attribution.log``. The managed service listens on
-  ``127.0.0.1:50050`` and is exposed to the in-job client as ``http://localhost:50050``.
+  ``127.0.0.1:50050`` and is exposed to the in-job client as ``http://127.0.0.1:50050``.
 
   The managed attribution API key must come from ``--ft-attribution-llm-api-key-file`` or inherited
   ``LLM_API_KEY_FILE``. If neither points to a readable file, the TCPStore-host launcher fails
